@@ -1,5 +1,7 @@
 # Canon EOS 5D Mark II / III: Firmware Execution, EDMAC Hijacking & Post-Sensor `.CR2` Injection
 
+> **New here? Start with the Plain-English Visual Guide (Step by Step with Images):** [**Read the Web Page →**](https://mediatruth.github.io/Canon_CR2_Hack/how-cr2-injection-works.html) · [**Read on GitHub (`HOW_CR2_INJECTION_WORKS.md`)**](HOW_CR2_INJECTION_WORKS.md)
+
 | Advisory Field | Specification |
 | :--- | :--- |
 | **Document ID** | `MT-ADV-CR2-001` |
@@ -86,6 +88,8 @@ The documented hardware attack surface and archived forensic records in this rep
 ---
 
 ## Repository Structure
+
+- [`HOW_CR2_INJECTION_WORKS.md`](HOW_CR2_INJECTION_WORKS.md) — Plain-English visual guide.
 
 - [`WHAT_FABRICATORS_GOT_RIGHT.md`](WHAT_FABRICATORS_GOT_RIGHT.md) (`MT-ADV-CA-001`)
 - [`SECURITY.md`](SECURITY.md)

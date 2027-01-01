@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How a Fake "Original Camera RAW" Photo Is Built — Step by Step | MediaTruth</title>
+  <meta name="description" content="A plain-English visual walkthrough showing how a computer-made image can be built backward from a video, layered over real Flickr sky photos in Photoshop, and saved through a Canon EOS 5D Mark II running Magic Lantern as a normal-looking .CR2 RAW file.">
+  <meta name="keywords" content="fake RAW photo, Canon 5D Mark II, Magic Lantern, Canon CR2, Photoshop clouds, Flickr aerial photos, photo forensics, MediaTruth">
+  <link rel="canonical" href="https://mediatruth.github.io/Canon_CR2_Hack/how-cr2-injection-works.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How a Fake &quot;Original Camera RAW&quot; Photo Is Built — Step by Step">
+  <meta property="og:description" content="From a video cloud outline and public Flickr photos to a real-looking Canon .CR2 RAW file saved through a Canon EOS 5D Mark II—and how experts still catch it.">
+  <meta property="og:url" content="https://mediatruth.github.io/Canon_CR2_Hack/how-cr2-injection-works.html">
+  <meta property="og:image" content="https://mediatruth.github.io/Canon_CR2_Hack/images/cr2-injection-pipeline-diagram.jpg">
+  <meta property="og:site_name" content="MediaTruth">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How a Fake &quot;Original Camera RAW&quot; Photo Is Built — Step by Step | MediaTruth">
+  <meta name="twitter:description" content="A plain-English visual story showing why a valid Canon .CR2 RAW file does not prove a real photograph.">
+  <meta name="twitter:image" content="https://mediatruth.github.io/Canon_CR2_Hack/images/cr2-injection-pipeline-diagram.jpg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How a Fake \"Original Camera RAW\" Photo Is Built — Step by Step",
+    "description": "Plain-English visual guide showing how a fabricated photo is built backward from a video, blended over real Flickr background photos in Photoshop, and saved through a Canon EOS 5D Mark II running Magic Lantern.",
+    "url": "https://mediatruth.github.io/Canon_CR2_Hack/how-cr2-injection-works.html",
+    "mainEntityOfPage": "https://mediatruth.github.io/Canon_CR2_Hack/how-cr2-injection-works.html",
+    "image": "https://mediatruth.github.io/Canon_CR2_Hack/images/cr2-injection-pipeline-diagram.jpg",
+    "author": {
+      "@type": "Organization",
+      "name": "MediaTruth",
+      "url": "https://mediatruth.github.io/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "MediaTruth",
+      "url": "https://mediatruth.github.io/"
+    }
+  }
+  </script>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0a0a0a;
+      color: #e4e4e4;
+      line-height: 1.75;
+      font-size: 1.04rem;
+    }
+    header {
+      border-bottom: 1px solid #222;
+      padding: 1.25rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .logo { font-size: 1.15rem; font-weight: 700; color: #fff; text-decoration: none; }
+    nav a { color: #9ecbff; margin-left: 1.25rem; text-decoration: none; font-size: 0.95rem; }
+    main { max-width: 880px; margin: 0 auto; padding: 2.75rem 1.5rem 4rem; }
+    .kicker {
+      display: inline-block;
+      background: #1a2433;
+      border: 1px solid #2d4363;
+      color: #9ecbff;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 0.22rem 0.65rem;
+      border-radius: 3px;
+      margin-bottom: 0.9rem;
+    }
+    h1 { font-size: 2.15rem; color: #fff; line-height: 1.22; margin-bottom: 0.75rem; }
+    .subtitle { font-size: 1.12rem; color: #a8b3c2; margin-bottom: 1.75rem; line-height: 1.55; }
+    h2 { font-size: 1.35rem; color: #fff; margin: 2.5rem 0 0.75rem; }
+    .step-badge {
+      display: inline-block;
+      color: #6cb6ff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+    p { margin-bottom: 1rem; color: #d2d2d2; }
+    figure {
+      margin: 1.25rem 0 1.85rem;
+      background: #111;
+      border: 1px solid #242424;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    figcaption {
+      padding: 0.75rem 1rem;
+      font-size: 0.88rem;
+      color: #a8a8a8;
+      border-top: 1px solid #222;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.1rem;
+      margin: 1.25rem 0 1.85rem;
+    }
+    .grid-2 figure {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .grid-2 figure img {
+      height: 310px;
+      object-fit: cover;
+    }
+    ul { padding-left: 1.45rem; margin-bottom: 1.25rem; }
+    li { margin-bottom: 0.75rem; color: #d4d4d4; }
+    code { background: #1a1a1a; padding: 0.14rem 0.34rem; border-radius: 3px; font-size: 0.88em; color: #f0f0f0; }
+    .callout {
+      background: #12151a;
+      border-left: 3px solid #6cb6ff;
+      padding: 1.2rem 1.4rem;
+      border-radius: 4px;
+      margin: 2rem 0;
+    }
+    .divider { border: 0; border-top: 1px solid #222; margin: 2.4rem 0 1.8rem; }
+    a { color: #6cb6ff; }
+    footer {
+      border-top: 1px solid #222;
+      text-align: center;
+      padding: 2rem;
+      color: #666;
+      font-size: 0.875rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="https://mediatruth.github.io/" class="logo">MediaTruth</a>
+    <nav>
+      <a href="https://mediatruth.github.io/">Portal</a>
+      <a href="https://mediatruth.github.io/Canon_CR2_Hack/">Full Technical Report</a>
+      <a href="what-fabricators-got-right.html">Why Fakes Look Real</a>
+      <a href="https://github.com/MediaTruth/Canon_CR2_Hack">GitHub Repo</a>
+    </nav>
+  </header>
+
+  <main>
+    <span class="kicker">VISUAL EXPLAINER</span>
+    <h1>How a Fake "Original Camera RAW" Photo Is Built &mdash; Step by Step</h1>
+    <p class="subtitle">Why a Canon <code>.CR2</code> file that opens cleanly in Lightroom, carries real camera settings, and matches clouds from a video still does not prove a real photograph was ever taken.</p>
+
+    <p>Most people assume a camera <strong>RAW file</strong> (like Canon's <code>.CR2</code>) is tamper-proof. If it lists genuine camera settings, shows matching preview thumbnails, and has no <code>"Photoshop"</code> tag anywhere, it feels like open-and-shut proof that light from that scene entered the camera lens.</p>
+    <p>It isn't. A convincing <code>.CR2</code> photo can be built completely backward on a computer&mdash;starting from an existing video and public photos online&mdash;and then saved through a real Canon camera so the file looks completely authentic on the surface.</p>
+
+    <figure>
+      <img src="images/cr2-injection-workflow-overview.jpg" alt="Four-panel visual summary showing Photoshop creation, handoff, custom firmware injection into a Canon camera, and resulting .CR2 file">
+      <figcaption>The whole trick in four panels: build the image on a computer, pass it onto a memory card, slip it into a real camera running custom software, and let the camera save a normal-looking <code>.CR2</code> file.</figcaption>
+    </figure>
+
+    <hr class="divider">
+
+    <div class="step-badge">Step 1</div>
+    <h2 style="margin-top:0;">Start With the Video &amp; Pull Out the Cloud Shapes</h2>
+    <p>The process does not begin on an airplane&mdash;it begins with the video you want the fake photo to "match." You take the cloud shapes directly from the video frame and trace their outlines so the finished photo will line up with the footage later.</p>
+
+    <figure>
+      <img src="images/source-video-cloud-snip.jpg" alt="Side-by-side illustration showing cloud outlines traced on the source video frame and snipped onto a transparent Photoshop canvas">
+      <figcaption>Left: bright cloud shapes traced directly on the source video frame. Right: the snipped cloud cutouts lifted onto a transparent canvas, ready to be sculpted and blended in Photoshop.</figcaption>
+    </figure>
+
+    <div class="step-badge">Step 2</div>
+    <h2 style="margin-top:0;">How the Clouds Blend Seamlessly (Real Textures &amp; Luminosity Blending)</h2>
+    <p>In Photoshop, the snipped cloud shapes are filled with <strong>real photographic cloud textures</strong> (or 3D volumetric cloud renders in tools like Blender) and mixed with surrounding real clouds using <strong>feathered layer masks</strong> (soft edges that fade gradually over dozens of pixels) and <strong>split <code>Blend If</code> luminosity sliders</strong> (which keep bright cloud centers solid while letting wispy outer edges melt smoothly into the sky). Because every transition fades smoothly by brightness, the sculpted clouds merge seamlessly with the surrounding clouds and sky.</p>
+
+    <div class="step-badge">Step 3</div>
+    <h2 style="margin-top:0;">Layer Onto Real Flickr Background Photos &amp; Seal the Image With Layered Noise</h2>
+    <p>Next, real aerial photos of Mount Fuji, blue skies, and horizons are gathered from public collections&mdash;like <a href="https://www.flickr.com/photos/hyougushi/6909908039/in/faves-78154589@N06/">this public Flickr Mount Fuji set</a>. The blended cloud layer is placed on top using <strong>luminosity-proportional blending</strong> (<code>Blend If</code> / luminosity masks), color-matched to the haze with Curves, and finished with subtle sky light wrap.</p>
+    <p>To bind every layer into a single photographic texture, multiple layers of <strong>luminosity-proportional camera noise</strong> are stacked over the composite&mdash;first matching the grain of each cloud layer to the Flickr background (via neutral 50% gray <code>Overlay</code> / <code>Soft Light</code> grain layers controlled by luminosity masks and lightly softened to mimic sensor grain), followed by a <strong>final unified full-frame noise pass</strong> across the entire uncompressed image. That final noise layer seals every transition into one continuous grain field before the image goes to the camera.</p>
+
+    <div class="grid-2">
+      <figure>
+        <img src="images/flickr-fuji-plate-1.jpg" alt="Public Flickr aerial photograph of Mount Fuji over an airplane wing">
+        <figcaption>Public aerial Mount Fuji photo from the <a href="https://www.flickr.com/photos/hyougushi/6909908039/in/faves-78154589@N06/">Flickr set</a>.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/flickr-fuji-plate-2.jpg" alt="Wide aerial photograph of Mount Fuji and surrounding cloud deck from an airplane wing">
+        <figcaption>Wide aerial Mount Fuji and cloud-deck plate from the same public Flickr set.</figcaption>
+      </figure>
+    </div>
+
+    <div class="step-badge">Step 4</div>
+    <h2 style="margin-top:0;">Save the Fake Through a Real Canon 5D Mark II Running Magic Lantern</h2>
+    <p>Now comes the step that fools casual inspections. On a <strong>Canon EOS 5D Mark II</strong> (across all official firmware versions, including the primary hacked version <code>1.1.0</code> through <code>2.1.2</code>), free software called <a href="https://github.com/MediaTruth/Canon_CR2_Hack/tree/main/Magic-Lantern-5DMII">Magic Lantern</a> can run temporarily straight off a memory card&mdash;without permanently changing the camera.</p>
+    <p>The finished computer images are formatted to match the camera and copied onto the memory card. Each time the shutter button is pressed, the custom software swaps out what the camera just saw with the next staged fake right before the camera saves. Canon's own untouched hardware then packs it into a normal <code>.CR2</code> file with real lens settings, timestamps, and preview thumbnails&mdash;and zero <code>"Photoshop"</code> tag anywhere. One power-on can produce an entire sequence of fake photos, and removing the memory card leaves the camera completely clean.</p>
+
+    <figure>
+      <img src="images/cr2-injection-pipeline-diagram.jpg" alt="Five-step diagram showing Canon 5D Mark II, Magic Lantern, Photoshop composite, memory injection, and .CR2 output">
+      <figcaption>How the camera turns the computer-made composite into a normal-looking Canon <code>.CR2</code> file.</figcaption>
+    </figure>
+
+    <p><em>Peer-reviewed forensic research&mdash;including Baracchi et al., <a href="https://doi.org/10.1016/j.fsidi.2021.301213">Camera Obscura: Exploiting in-camera processing for image counter forensics</a> (Forensic Science International: Digital Investigation, 2021)&mdash;independently demonstrated using Magic Lantern to swap edited images inside a Canon camera so native camera hardware saves them with genuine-looking metadata and previews. Even without a physical camera, working computer tools like <a href="https://cr2editor.web.app"><code>CR2Editor.web.app</code></a> can also pack edited Photoshop images directly into valid Canon <code>.CR2</code> files.</em></p>
+
+    <div class="step-badge">Step 5</div>
+    <h2 style="margin-top:0;">The Result: A "Real-Looking" <code>.CR2</code> That Never Happened</h2>
+    <p>What comes out looks indistinguishable to the naked eye from a genuine photograph shot out of an airplane window&mdash;and opens normally in Lightroom, Photoshop, and Canon software&mdash;even though light from that scene never passed through the lens.</p>
+
+    <figure>
+      <img src="images/cr2-sample-aerial-clouds.jpg" alt="Finished fabricated aerial sky, clouds, and mountain .CR2 photo">
+      <figcaption>The finished look: realistic clouds, Mount Fuji in the haze, and a structurally valid Canon <code>.CR2</code> file&mdash;assembled without photographing the scene.</figcaption>
+    </figure>
+
+    <hr class="divider">
+
+    <h2>So How Do Experts Still Catch It?</h2>
+    <p>A crisp counterfeit bill can pass a quick glance, yet still fail a real inspection. Real sunlight hitting a real camera sensor leaves subtle physical fingerprints across the file that computer-made pictures struggle to fake all at once:</p>
+
+    <ul>
+      <li><strong>Hidden sensor edges &amp; raw light data:</strong> The invisible borders of the sensor and the raw brightness patterns do not match real daylight hitting a Canon 5D Mark II sensor (see <a href="https://zenodo.org/records/18460983"><em>Forensic Authentication of RAW Imagery Using Optical Black and CMOS Sensor Noise Analysis</em>, Zenodo</a>).</li>
+      <li><strong>Color layers (Red, Green, Blue):</strong> Looking beneath the surface image reveals color-channel behavior that does not match a genuine outdoor capture.</li>
+      <li><strong>Hidden file details:</strong> Underneath the clean surface camera settings, deeper internal details show mismatches that do not occur in an untouched series of real photos.</li>
+      <li><strong>Real-world flight &amp; scene physics:</strong> Comparing Mount Fuji and the surrounding clouds across sequential photos reveals perspective and speed mismatches that contradict a real flight.</li>
+    </ul>
+
+    <div class="callout">
+      <p style="margin-bottom:0;"><strong>The Takeaway:</strong> A valid Canon <code>.CR2</code> file, clean camera settings, and clouds that match a video only prove the file was built and packaged carefully&mdash;<strong>never</strong> that the photograph is real.</p>
+    </div>
+
+    <h2>Explore the Full Evidence &amp; Source Files</h2>
+    <ul>
+      <li><a href="https://zenodo.org/records/18460983"><em>Forensic Authentication of RAW Imagery Using Optical Black and CMOS Sensor Noise Analysis</em> (Zenodo, DOI: <code>10.5281/zenodo.18460983</code>)</a></li>
+      <li><a href="https://doi.org/10.1016/j.fsidi.2021.301213">Peer-Reviewed Precedent: <em>Camera Obscura</em> (Baracchi et al., 2021, <em>Forensic Science International: Digital Investigation</em>)</a></li>
+      <li><a href="https://doi.org/10.5281/zenodo.25782893">MediaTruth Repository Archive (Zenodo DOI: <code>10.5281/zenodo.25782893</code>)</a></li>
+      <li><a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/Readme.md">Full Technical Report &amp; Evidence Map (<code>Readme.md</code>)</a></li>
+      <li><a href="what-fabricators-got-right.html">Why Sophisticated Fakes Pass Surface Checks (<code>WHAT_FABRICATORS_GOT_RIGHT.md</code>)</a></li>
+      <li><a href="https://github.com/MediaTruth/Canon_CR2_Hack/tree/main/Magic-Lantern-5DMII">Archived Magic Lantern Source Code (1,911 files)</a></li>
+      <li><a href="https://github.com/MediaTruth/Canon_CR2_Hack/tree/main/Fake_CR2">Archived Sample <code>.CR2</code> Files &amp; Verification Hashes</a></li>
+      <li><a href="objective-feedback.html">Independent Review &amp; Feedback Standard</a></li>
+    </ul>
+  </main>
+
+  <footer>
+    <p>MediaTruth &mdash; Independent Digital Forensics Research</p>
+  </footer>
+</body>
+</html>

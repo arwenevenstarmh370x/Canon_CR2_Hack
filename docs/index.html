@@ -104,6 +104,7 @@
     <nav>
       <a href="https://github.com/MediaTruth/Canon_CR2_Hack">GitHub Repo</a>
       <a href="counter-forensics-disinformation.html">Threat Model</a>
+      <a href="how-cr2-injection-works.html">Visual Guide</a>
       <a href="what-fabricators-got-right.html">Surface Conformity</a>
       <a href="objective-feedback.html">Objective Feedback</a>
       <a href="INDEX.md">Index</a>
@@ -114,6 +115,14 @@
   <main>
     <span class="meta-tag">TECHNICAL ADVISORY &middot; MT-ADV-CR2-001</span>
     <h1>Canon EOS 5D Mark II / III: Firmware Execution, EDMAC Hijacking &amp; Post-Sensor <code>.CR2</code> Injection</h1>
+
+    <div style="background:#101a28; border:1px solid #2d4d75; border-left:4px solid #6cb6ff; border-radius:6px; padding:1.15rem 1.35rem; margin:1.25rem 0 1.65rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+      <div style="max-width:620px;">
+        <div style="font-size:0.78rem; font-weight:700; letter-spacing:0.05em; color:#9ecbff; text-transform:uppercase; margin-bottom:0.25rem;">Start Here: Plain-English Visual Guide</div>
+        <div style="color:#e6edf3; font-size:0.98rem;">How a Fake &ldquo;Original Camera RAW&rdquo; Photo Is Built &mdash; Step by Step (with Images, Flickr Plates &amp; Canon 5D Mark II / Magic Lantern Walkthrough)</div>
+      </div>
+      <a href="how-cr2-injection-works.html" style="display:inline-block; background:#1f6feb; color:#fff; font-weight:600; text-decoration:none; padding:0.65rem 1.15rem; border-radius:5px; white-space:nowrap;">Read Visual Guide &rarr;</a>
+    </div>
 
     <table>
       <tbody>
@@ -260,6 +269,7 @@
       <li><a href="counter-forensics-disinformation.html"><strong>Counter-Forensic &amp; Disinformation Threat Model (<code>MT-ADV-CF-001</code>)</strong></a> (<a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/COUNTER_FORENSICS_AND_DISINFORMATION.md">Markdown</a>) &mdash; Threat matrix <code>CF-01</code>&ndash;<code>CF-05</code> and verification protocol <code>VP-01</code>&ndash;<code>VP-04</code>.</li>
       <li><a href="objective-feedback.html"><strong>Objective Feedback &amp; Technical Review Standard (<code>MT-STD-OF-001</code>)</strong></a> (<a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/OBJECTIVE_FEEDBACK.md">Markdown</a>) &mdash; Findings scope (<code>F-01</code>&ndash;<code>F-05</code>), custody anchors, primary citations, and submission template.</li>
       <li><a href="what-fabricators-got-right.html"><strong>What Fabricators Got Right &mdash; Surface Conformity vs. Authenticity (<code>MT-ADV-CA-001</code>)</strong></a> (<a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/WHAT_FABRICATORS_GOT_RIGHT.md">Markdown</a>) &mdash; Nine replicated <code>.CR2</code> layers, circular PRNU analysis, why automated forensic dashboards fail against adversarial iteration, and published precedents.</li>
+      <li><a href="how-cr2-injection-works.html"><strong>How a Fake &ldquo;Original Camera RAW&rdquo; Photo Is Built &mdash; Step by Step</strong></a> (<a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/HOW_CR2_INJECTION_WORKS.md">Markdown</a>) &mdash; Plain-English visual walkthrough from video cloud extraction and public Flickr plates to Canon EOS 5D Mark II / Magic Lantern <code>.CR2</code> output, with peer-reviewed <em>Camera Obscura</em> (2021) and Zenodo references.</li>
       <li><a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/SECURITY.md"><strong>SECURITY.md</strong></a> &amp; <a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/CITATION.cff"><strong>CITATION.cff</strong></a> &mdash; MITRE CWE / CVSS v3.1 security policy and CFF 1.2.0 citation metadata.</li>
       <li><a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/Evidence.md"><strong>Evidence.md</strong></a> &mdash; Empirical source anchors, ARM946E-S disassembly verification, external archive chain-of-custody lock, and full multi-algorithm hashes.</li>
       <li><a href="https://github.com/MediaTruth/Canon_CR2_Hack/blob/main/capability_proof_matrix.md"><strong>capability_proof_matrix.md</strong></a> &mdash; Hardware capability proof matrix.</li>
